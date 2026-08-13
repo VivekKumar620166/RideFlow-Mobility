@@ -183,3 +183,38 @@ class MobilityMetricRow extends StatelessWidget {
     );
   }
 }
+
+class MobilityChipOption<T> {
+  final T value;
+  final String label;
+
+  const MobilityChipOption({required this.value, required this.label});
+}
+
+class MobilityChipStrip<T> extends StatelessWidget {
+  final List<MobilityChipOption<T>> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  const MobilityChipStrip({
+    super.key,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: AppDimens.spaceSm,
+      runSpacing: AppDimens.spaceXs,
+      children: options.map((opt) {
+        return ChoiceChip(
+          label: Text(opt.label),
+          selected: opt.value == selected,
+          onSelected: (_) => onSelected(opt.value),
+        );
+      }).toList(),
+    );
+  }
+}
