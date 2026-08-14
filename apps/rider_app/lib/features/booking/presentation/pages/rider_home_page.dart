@@ -47,20 +47,17 @@ class _RiderHomePageState extends State<RiderHomePage> {
                 driverFix: state.driverFix,
               ),
               const SizedBox(height: AppDimens.spaceMd),
-              Wrap(
-                spacing: AppDimens.spaceSm,
-                children: RideVehicleTier.values.map((tier) {
+              MobilityChipStrip<RideVehicleTier>(
+                options: RideVehicleTier.values.map((tier) {
                   final label = switch (tier) {
                     RideVehicleTier.auto => RiderStrings.tierAutoLabel,
                     RideVehicleTier.mini => RiderStrings.tierMiniLabel,
                     RideVehicleTier.sedan => RiderStrings.tierSedanLabel,
                   };
-                  return ChoiceChip(
-                    label: Text(label),
-                    selected: tier == state.selectedTier,
-                    onSelected: (_) => context.read<RideBloc>().add(RideTierSelected(tier)),
-                  );
+                  return MobilityChipOption(value: tier, label: label);
                 }).toList(),
+                selected: state.selectedTier,
+                onSelected: (tier) => context.read<RideBloc>().add(RideTierSelected(tier)),
               ),
               const SizedBox(height: AppDimens.spaceSm),
               Row(
@@ -125,15 +122,12 @@ class _RiderHomePageState extends State<RiderHomePage> {
                 ),
               if (state.stage == RideStage.inTrip) ...[
                 Text(RiderStrings.rateDriverHeader, style: Theme.of(context).textTheme.titleSmall),
-                Wrap(
-                  spacing: AppDimens.spaceXs,
-                  children: [3, 4, 5].map((stars) {
-                    return ChoiceChip(
-                      label: Text(RiderStrings.ratingChipLabel(stars)),
-                      selected: _selectedRating == stars,
-                      onSelected: (_) => setState(() => _selectedRating = stars),
-                    );
-                  }).toList(),
+                MobilityChipStrip<int>(
+                  options: [3, 4, 5]
+                      .map((stars) => MobilityChipOption(value: stars, label: RiderStrings.ratingChipLabel(stars)))
+                      .toList(),
+                  selected: _selectedRating,
+                  onSelected: (stars) => setState(() => _selectedRating = stars),
                 ),
                 const SizedBox(height: AppDimens.spaceSm),
                 PrimaryActionButton(
