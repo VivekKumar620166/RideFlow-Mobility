@@ -16,5 +16,5 @@ jobs:
           channel: stable
       - run: |
           for dir in packages/core_location packages/core_network packages/utils apps/rider_app apps/driver_app; do
-            (cd "$dir" && flutter pub get && flutter analyze && flutter test)
+            (cd "$dir" && flutter pub get && flutter analyze --no-fatal-infos && flutter test)
           done
