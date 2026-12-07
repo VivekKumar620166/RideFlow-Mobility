@@ -252,7 +252,10 @@ class RideBloc extends Bloc<RideEvent, RideState> {
   }
 
   void _onBookingConfirmed(BookingConfirmed _, Emitter<RideState> emit) {
-    final start = state.quote?.polyline.first ?? RiderRoutePresets.defaultDriverStart;
+    final polyline = state.quote?.polyline;
+    final start = (polyline != null && polyline.isNotEmpty)
+        ? polyline.first
+        : RiderRoutePresets.defaultDriverStart;
     emit(
       state.copyWith(
         stage: RideStage.assigned,

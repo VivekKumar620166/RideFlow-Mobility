@@ -9,3 +9,4 @@ build/
 pubspec.lock
 apps/**/build/
 packages/**/build/
+.cursorrules

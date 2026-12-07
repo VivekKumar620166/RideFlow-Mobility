@@ -1,6 +1,0 @@
-# RideFlow-Mobility Project Guidelines
-
-- Keep `domain/` and `packages/` decoupled from Flutter UI widgets where possible.
-- Put shared tokens, formatters, and reusable widgets under `packages/utils/`.
-- Validate mock GPS / unrealistic velocity spikes via `LocationGuard` before accepting driver updates.
-- Never hardcode routing base URLs or fare multipliers inside widgets; read from `EnvConfig` / fare config.
